@@ -11,5 +11,4 @@ def test_customizable_desk_is_listed(desks_page):
 def test_sort_by_price_low_to_high(desks_page):
     desks_page.open_page()
     desks_page.sort_by_price_low_to_high()
-    prices = desks_page.get_product_prices()
-    assert prices == sorted(prices)
+    desks_page.check_prices_sorted_low_to_high()

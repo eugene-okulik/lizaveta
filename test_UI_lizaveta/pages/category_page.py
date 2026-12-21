@@ -26,3 +26,7 @@ class DeskCategoryPage(BasePage):
     def get_product_prices(self):
         texts = self.find(self.product_prices).all_inner_texts()
         return [float(text.replace(',', '')) for text in texts]
+
+    def check_prices_sorted_low_to_high(self):
+        prices = self.get_product_prices()
+        assert prices == sorted(prices), f'Prices are not sorted low to high: {prices}'
